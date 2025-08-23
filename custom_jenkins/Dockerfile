@@ -20,4 +20,8 @@ RUN apt-get update && apt-get install -y ca-certificates curl gnupg && \
 # Add Jenkins user to Docker group (so Jenkins can run docker without root)
 RUN groupadd -f docker && usermod -aG docker jenkins
 
+# Create the Docker directory and volume for DinD
+RUN mkdir -p /var/lib/docker
+VOLUME /var/lib/docker
+
 USER jenkins
